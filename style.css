@@ -1,0 +1,184 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@200;400;600&display=swap');
+
+:root {
+    --abyss-black: #020617;
+    --deep-trench: #0f172a;
+    --biolume-cyan: #22d3ee;
+    --biolume-purple: #c084fc;
+    --luxury-gold: #d4af37;
+    --pool-aqua: #0ea5e9;
+    --glass-glow: rgba(34, 211, 238, 0.15);
+}
+
+@keyframes pulse-bioluminescence {
+    0%, 100% { filter: drop-shadow(0 0 5px var(--biolume-cyan)) brightness(1); }
+    50% { filter: drop-shadow(0 0 20px var(--biolume-cyan)) brightness(1.4); }
+}
+
+@keyframes water-caustics {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes float-organism {
+    0% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-15px) rotate(2deg); }
+    100% { transform: translateY(0px) rotate(0deg); }
+}
+
+body {
+    background-color: var(--abyss-black);
+    color: #e2e8f0;
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="%2322d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/></svg>'), auto;
+}
+
+h1, h2, h3, .font-luxury {
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.caustic-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.05) 0%, transparent 50%, rgba(192, 132, 252, 0.05) 100%);
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0.4;
+    background-size: 400% 400%;
+    animation: water-caustics 15s ease infinite;
+}
+
+.glow-text {
+    color: var(--biolume-cyan);
+    text-shadow: 0 0 10px rgba(34, 211, 238, 0.8), 0 0 20px rgba(34, 211, 238, 0.4);
+}
+
+.gold-accent {
+    color: var(--luxury-gold);
+    border-bottom: 1px solid var(--luxury-gold);
+}
+
+.glass-aquarium {
+    background: rgba(15, 23, 42, 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(34, 211, 238, 0.2);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8), inset 0 0 15px var(--glass-glow);
+    border-radius: 4px;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-aquarium:hover {
+    border-color: var(--biolume-cyan);
+    box-shadow: 0 8px 32px 0 rgba(34, 211, 238, 0.3), inset 0 0 25px var(--glass-glow);
+}
+
+.specimen-card img {
+    animation: float-organism 6s ease-in-out infinite;
+    filter: drop-shadow(0 0 10px rgba(34, 211, 238, 0.3));
+}
+
+.btn-adopt {
+    background: transparent;
+    border: 1px solid var(--luxury-gold);
+    color: var(--luxury-gold);
+    padding: 0.75rem 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.btn-adopt:hover {
+    background: var(--luxury-gold);
+    color: var(--abyss-black);
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+}
+
+.biolume-pulse {
+    animation: pulse-bioluminescence 4s infinite ease-in-out;
+}
+
+.suburban-ripple {
+    position: relative;
+}
+
+.suburban-ripple::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--biolume-cyan), transparent);
+    opacity: 0.5;
+}
+
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--abyss-black);
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(var(--abyss-black), var(--biolume-cyan), var(--abyss-black));
+    border-radius: 10px;
+}
+
+.luxury-gradient-bg {
+    background: radial-gradient(circle at center, #1e293b 0%, #020617 100%);
+}
+
+.pool-depth-shadow {
+    box-shadow: inset 0 -50px 100px -20px rgba(14, 165, 233, 0.1);
+}
+
+.nav-link-glow {
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.nav-link-glow::before {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 1px;
+    bottom: -4px;
+    left: 0;
+    background-color: var(--biolume-cyan);
+    box-shadow: 0 0 8px var(--biolume-cyan);
+    transition: width 0.3s ease;
+}
+
+.nav-link-glow:hover::before {
+    width: 100%;
+}
+
+.stat-glow {
+    font-size: 0.75rem;
+    color: var(--biolume-purple);
+    text-shadow: 0 0 5px var(--biolume-purple);
+    opacity: 0.8;
+}
+
+.tentacle-divider {
+    height: 2px;
+    background: linear-gradient(90deg, transparent 0%, var(--biolume-cyan) 50%, transparent 100%);
+    margin: 2rem 0;
+    opacity: 0.3;
+}
+
+@media (max-width: 768px) {
+    .glass-aquarium {
+        backdrop-filter: blur(6px);
+    }
+}
